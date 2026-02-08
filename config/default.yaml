@@ -1,0 +1,57 @@
+# Default configuration for object detection training with DALI
+# Override values via --config or command-line arguments
+
+# Data settings
+data:
+  input_format: "coco"              # "coco" or "tfrecord"
+  images_path: "data/coco/train2017"
+  annotations_path: "data/coco/annotations/instances_train2017.json"
+  eval_images_path: "data/coco/val2017"
+  eval_annotations_path: "data/coco/annotations/instances_val2017.json"
+  train_file_pattern: ""            # For TFRecord: glob pattern, e.g. "data/train*.tfrecord"
+  eval_file_pattern: ""             # For TFRecord: glob pattern for eval
+  max_instances_per_image: 100
+
+# Model settings
+model:
+  image_size: [512, 512]
+  num_classes: 90                   # COCO has 90 categories
+  # Anchor settings
+  anchor_min_level: 3
+  anchor_max_level: 7
+  anchor_num_scales: 3
+  anchor_aspect_ratios: [1.0, 2.0, 0.5]
+  anchor_scale: 4.0
+
+# Training settings
+training:
+  batch_size: 8
+  epochs: 300
+  train_steps: 2000                 # Steps per epoch
+  learning_rate: 0.001
+  seed: 42
+
+# Augmentation settings
+augmentation:
+  grid_mask: true                   # Enable GridMask augmentation
+  horizontal_flip_prob: 0.5
+  random_scale_range: [0.1, 2.0]    # Scale factor range for random crop
+
+# Evaluation settings
+evaluation:
+  eval_steps: 5000
+  eval_freq: 1                      # Evaluate every N epochs
+  eval_during_training: false
+  eval_after_training: true
+
+# Output settings
+output:
+  checkpoint_dir: "checkpoints"
+  log_dir: "logs"
+  output_weights: "output.h5"
+
+# Hardware settings
+hardware:
+  device_id: 0
+  num_gpus: 1
+  cpu_only: false

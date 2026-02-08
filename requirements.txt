@@ -1,0 +1,5 @@
+nvidia-dali-cuda120>=1.35.0
+nvidia-dali-tf-plugin-cuda120>=1.35.0
+tensorflow>=2.12.0
+numpy>=1.23.0
+pyyaml>=6.0
